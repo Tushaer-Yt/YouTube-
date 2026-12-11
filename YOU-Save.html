@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YOU Save – YouTube Video Downloader</title>
+<meta name="claude:search" content="ClipStation is a clean, mobile-first YouTube video downloader page with an English and Bengali switch. You paste a link, press Download, then pick an MP4 quality, audio or subtitle file. It has a how-to guide, a file types table, features and FAQ, in light and dark themes like popular online video saver sites.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f0f6;--card:#fff;--ink:#16161d;--mute:#5d5b6b;--line:#e3e1ec;--fld:#e7e6ee;--btn:#1b1b22;--btnt:#fff;--g:#0e6b5c;--gs:#dcebe8;--note:#efeff4;--red:#ff0000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121218;--card:#1c1c24;--ink:#f2f1f7;--mute:#a3a1b3;--line:#2c2c38;--fld:#2a2a35;--btn:#f2f1f7;--btnt:#16161d;--g:#5fd0bb;--gs:#23403b;--note:#25252f}}
+:root[data-theme="dark"]{--bg:#121218;--card:#1c1c24;--ink:#f2f1f7;--mute:#a3a1b3;--line:#2c2c38;--fld:#2a2a35;--btn:#f2f1f7;--btnt:#16161d;--g:#5fd0bb;--gs:#23403b;--note:#25252f}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth;overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+body{font:400 17px/1.65 Roboto,'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;max-width:100%;position:relative;touch-action:pan-y;overscroll-behavior-x:none}
+.tw{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+svg{display:block}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:var(--g)}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:8px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,var(--ink) 4%);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar .in{max-width:900px;margin:auto;display:flex;align-items:center;gap:2px;padding:10px 12px}
+.bar .tb{padding:9px 8px;flex:none}
+.logo{min-width:0;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.02em;margin-right:auto;text-decoration:none;color:var(--ink)}
+.logo .m{width:46px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center;color:#fff}
+.tb{border:0;background:transparent;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:12px;cursor:pointer;font-weight:500;color:var(--mute)}
+.tb:hover{background:var(--fld)}
+.wrap{max-width:900px;margin:auto;padding:0 16px 40px}
+h1{font:900 clamp(34px,7vw,54px)/1.08 Roboto,'Hind Siliguri',sans-serif;letter-spacing:-.025em;margin:44px 0 12px}
+.lead{color:var(--mute);font-size:20px;margin-bottom:28px}
+.card{background:var(--card);border-radius:30px;padding:clamp(20px,4vw,40px);margin-bottom:24px}
+.card h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;letter-spacing:-.015em;margin-bottom:16px}
+.card h3{font-size:19px;margin:20px 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.box{display:flex;align-items:center;gap:10px;background:var(--fld);border-radius:18px;padding:0 14px;height:60px;color:var(--mute)}
+.box input{flex:1;min-width:0;border:0;background:transparent;font:500 18px Roboto,sans-serif;color:var(--ink);outline:0;height:100%}
+.box input::placeholder{color:var(--mute)}
+.box button{border:0;background:transparent;cursor:pointer;color:var(--mute);display:grid;place-items:center;padding:6px;border-radius:10px}
+.go{width:100%;margin-top:12px;height:58px;border:0;border-radius:18px;background:var(--btn);color:var(--btnt);font:700 20px Roboto,'Hind Siliguri',sans-serif;display:flex;gap:10px;align-items:center;justify-content:center;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.hint{color:var(--mute);margin:16px 0 8px;font-size:16.5px}
+.ln{display:flex;gap:12px;color:var(--mute);font-size:15.5px;margin-top:8px;line-height:1.5}
+.ln .ic{margin-top:1px}
+.er{color:#d8284a;font-weight:500;margin-top:10px;min-height:0}
+#res{display:none}
+#res.on{display:block}
+.vh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.th{width:112px;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#2a2a35,#0e6b5c);display:grid;place-items:center;color:#fff;flex:none}
+.vh b{display:block;font-size:18px}
+.vh span{color:var(--mute);font-size:14.5px;word-break:break-all}
+.grp{margin-top:18px;font-size:14.5px;font-weight:700;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .n{flex:1}
+.row .n small{display:block;color:var(--mute);font-size:14px}
+.row button{border:0;background:var(--g);color:var(--card);font-weight:700;padding:10px 16px;border-radius:12px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.row button:disabled{opacity:.55}
+.pg{height:8px;border-radius:6px;background:var(--fld);overflow:hidden;margin-top:14px;display:none}
+.pg i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.msg{display:none;margin-top:14px;background:var(--note);border-radius:16px;padding:14px 16px;font-size:15.5px;color:var(--mute)}
+.msg.on,.pg.on{display:block}
+ol.st{list-style:none;padding:0;counter-reset:s}
+ol.st li{position:relative;padding:4px 0 18px 58px;counter-increment:s}
+ol.st li::before{content:counter(s);position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:50%;background:var(--gs);color:var(--g);display:grid;place-items:center;font-weight:700}
+.keep{background:var(--note);border-radius:22px;padding:20px 22px;display:flex;gap:14px}
+.keep b{color:var(--g);display:block;font-size:19px;margin-bottom:4px}
+.keep p{color:var(--mute);font-size:16.5px}
+.keep .ic{color:var(--g);margin-top:2px}
+.tw{overflow-x:auto;margin-top:6px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;font-size:16px}
+th{text-align:left;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:10px 14px}
+td{padding:14px;vertical-align:top;background:var(--note)}
+td:first-child{border-radius:14px 0 0 14px;font-weight:700;color:var(--g)}
+td:last-child{border-radius:0 14px 14px 0}
+tr+tr td{border-top:6px solid var(--card)}
+.ft{display:grid;gap:14px;margin-top:6px}
+.ft div{background:var(--note);border-radius:20px;padding:18px 20px}
+.ft h3{margin:0 0 4px;font-size:18px}.ft p{color:var(--mute);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--g)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:8px;font-size:16.5px}
+footer{color:var(--mute);font-size:14.5px;text-align:center;padding:10px 0 20px}
+footer .lk{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+#dr{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:none}
+#dr.on{display:block}
+#dr .p{position:absolute;right:0;top:0;bottom:0;width:min(86vw,380px);background:var(--card);padding:calc(18px + env(safe-area-inset-top,0px)) 20px 24px;overflow:auto}
+#dr h4{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:20px 0 6px}
+#dr a{display:block;padding:10px 0;color:var(--ink);text-decoration:none;font-weight:500}
+#dr .c{display:flex;justify-content:flex-end}
+#dr input{width:100%;border:1px solid var(--line);background:var(--fld);color:var(--ink);padding:12px;border-radius:12px;font:500 14px Roboto,sans-serif}
+#dr .sv{margin-top:10px;border:0;background:var(--btn);color:var(--btnt);padding:11px 18px;border-radius:12px;font-weight:700;cursor:pointer}
+.th{display:none}
+.tm{border-radius:22px;overflow:hidden;aspect-ratio:1/1;max-height:62vh;width:100%;background:linear-gradient(135deg,#2a2a35,#0e6b5c);display:grid;place-items:center;color:#fff;position:relative}
+.tm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ch{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:700;text-transform:uppercase;font-size:17px}
+.av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--g),#ffb020);flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.vt{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.vd{color:var(--mute);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vd.o{display:block}
+.mo{border:0;background:transparent;color:var(--g);font-weight:700;padding:8px 0;cursor:pointer;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.chips span{display:flex;align-items:center;gap:7px;background:var(--note);border-radius:999px;padding:7px 14px;font-weight:500;font-size:16px;color:var(--mute)}
+.chips .ic{width:18px;height:18px}
+.sel{position:relative}
+.sel select{width:100%;appearance:none;-webkit-appearance:none;border:0;background:var(--fld);color:var(--ink);font:500 20px Roboto,sans-serif;padding:20px 52px 20px 20px;border-radius:20px;cursor:pointer;text-overflow:ellipsis}
+.sel .ic{position:absolute;right:18px;top:50%;margin-top:-11px;pointer-events:none;color:var(--mute)}
+.fr{background:var(--note);border-radius:20px;padding:16px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bd{display:inline-block;background:var(--fld);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15.5px;color:var(--mute)}
+.fi{color:var(--mute);margin-top:8px;font-size:16px}
+.dl2{border:0;background:var(--gs);color:var(--g);font-weight:700;font-size:18px;padding:14px 22px;border-radius:16px;display:flex;gap:9px;align-items:center;cursor:pointer}
+.dl2:disabled{opacity:.6;cursor:wait}
+.ag{width:100%;margin-top:14px;border:0;background:var(--note);color:var(--ink);font-weight:700;font-size:19px;padding:18px;border-radius:20px;display:flex;gap:10px;align-items:center;justify-content:center;cursor:pointer}
+.tag{display:inline-block;background:#ffe9b8;color:#6b4700;border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:700;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pg i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></symbol>
+<symbol id="lk" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+<symbol id="cp" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9.5 5V3.8h5V5M9.5 11h5M9.5 15h5"/></symbol>
+<symbol id="gl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="ct" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
+<symbol id="inf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.2"/></symbol>
+<symbol id="ht" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="pl" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></symbol>
+<symbol id="clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="cht" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></symbol>
+<symbol id="chv" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+
+<div class="bar"><div class="in">
+  <a class="logo" href="#top"><span class="m"><svg class="ic" style="stroke-width:2.4"><use href="#dl"/></svg></span>YOU Save</a>
+  <button class="tb" id="lg" aria-label="Language"><svg class="ic"><use href="#gl"/></svg><span id="lgt">EN</span></button>
+  <button class="tb" id="th" aria-label="Theme"><svg class="ic"><use href="#ct"/></svg></button>
+  <button class="tb" id="mn" data-bn="মেনু">Menu</button>
+</div></div>
+
+<div id="dr" role="dialog" aria-label="Menu"><div class="p">
+  <div class="c"><button class="tb" id="cl" aria-label="Close"><svg class="ic"><use href="#x"/></svg></button></div>
+  <h4 data-bn="টুলস">Tools</h4>
+  <a href="#top" data-bn="ইউটিউব ভিডিও ডাউনলোডার">YouTube Video Downloader</a>
+  <a href="#types" data-bn="ফাইলের ধরন">What you can download</a>
+  <a href="#how" data-bn="কীভাবে ব্যবহার করবেন">How to use</a>
+  <h4 data-bn="তথ্য">Information</h4>
+  <a href="#faq" data-bn="সাধারণ প্রশ্ন">FAQ</a>
+  <a href="#notice" data-bn="নোটিস">Notices</a>
+  <h4 data-bn="সার্ভার সেটিং">Server settings</h4>
+  <p style="color:var(--mute);font-size:14.5px;margin-bottom:8px" data-bn="ডাউনলোডের জন্য আপনার নিজের ব্যাকএন্ড API ঠিকানা দিন।">Add your own backend API address to enable downloads.</p>
+  <input id="api" type="url" placeholder="https://your-server.com/api" aria-label="API">
+  <p style="color:var(--mute);font-size:14.5px;margin:14px 0 8px" data-bn="ভিডিওর তথ্য আনার YouTube Data API Key (ঐচ্ছিক, বদলাতে চাইলে)">YouTube Data API key for video details (optional override)</p>
+  <input id="ykey" type="password" placeholder="AIza..." aria-label="YouTube API key" autocomplete="off">
+  <button class="sv" id="sv" data-bn="সেভ">Save</button>
+</div></div>
+
+<main class="wrap" id="top">
+  <h1 data-bn="ইউটিউব ভিডিও ডাউনলোডার">YouTube Video Downloader</h1>
+  <p class="lead" data-bn="ফ্রি। সাইনআপ লাগে না। এখনই ডাউনলোড করুন।">Free. No signup. Download now.</p>
+
+  <section class="card" aria-labelledby="h2a">
+    <h2 class="sr" id="h2a" data-bn="একটি ইউটিউব ভিডিও ডাউনলোড করুন">Download a YouTube video</h2>
+    <label class="sr" for="u" data-bn="ইউটিউব লিংক">YouTube link</label>
+    <div class="box">
+      <svg class="ic"><use href="#lk"/></svg>
+      <input id="u" type="url" inputmode="url" autocomplete="off" placeholder="Paste your YouTube video link" data-bn-ph="আপনার ইউটিউব ভিডিওর লিংক পেস্ট করুন">
+      <button id="ps" aria-label="Paste"><svg class="ic"><use href="#cp"/></svg></button>
+    </div>
+    <button class="go" id="go"><svg class="ic"><use href="#dl"/></svg><span data-bn="ডাউনলোড">Download</span></button>
+    <div class="er" id="er" role="alert"></div>
+    <p class="hint" data-bn="ভিডিও, শর্টস ও ইউটিউব মিউজিকের লিংক কাজ করে। লিংক পেস্ট করে ডাউনলোড চাপুন।">Videos, Shorts and YouTube Music links work. Paste the link, then press Download.</p>
+    <div class="ln"><svg class="ic"><use href="#inf"/></svg><span data-bn="কপিরাইট করা কনটেন্ট এই টুলে ডাউনলোড করা যায় না।">Copyrighted content is not available for download with this tool.</span></div>
+    <div class="ln"><svg class="ic"><use href="#ht"/></svg><span data-bn="ডাউনলোড শুধু ব্যক্তিগত ও অবাণিজ্যিক ব্যবহারের জন্য।">Downloads are for personal, non-commercial use only.</span></div>
+  </section>
+
+  <section class="card" id="res" aria-live="polite">
+    <div id="smp"></div>
+    <div class="tm" id="tm"><svg class="ic" style="width:56px;height:56px"><use href="#pl"/></svg></div>
+    <div class="ch"><span class="av" id="av"></span><span id="chn"></span></div>
+    <h2 class="vt" id="vt"></h2>
+    <p class="vd" id="vd"></p>
+    <button class="mo" id="mo" data-bn="আরও দেখুন">See more</button>
+    <div class="chips" id="cps"></div>
+    <label class="sr" for="fm">Format</label>
+    <div class="sel"><select id="fm"></select><svg class="ic"><use href="#chv"/></svg></div>
+    <div class="fr"><div><span class="bd" id="bd" data-bn="প্রসেসিং লাগবে">Needs processing</span><div class="fi" id="fi"></div></div>
+      <button class="dl2" id="dl2"><svg class="ic"><use href="#dl"/></svg><span data-bn="ডাউনলোড">Download</span></button></div>
+    <div class="pg" id="pg"><i id="pb"></i></div>
+    <div class="msg" id="mg"></div>
+    <button class="ag" id="ag"><svg class="ic"><use href="#lk"/></svg><span data-bn="আরেকটি ভিডিও ডাউনলোড করুন">Download another video</span></button>
+  </section>
+
+  <section class="card" id="how">
+    <h2 data-bn="ইউটিউব ভিডিও ডাউনলোড করবেন যেভাবে">How to download a YouTube video</h2>
+    <ol class="st">
+      <li data-bn="ইউটিউবে ভিডিওটি খুলে লিংক কপি করুন। অ্যাপে Share চেপে Copy link বেছে নিন। কম্পিউটারে ব্রাউজারের ঠিকানা কপি করুন।">Open the video on YouTube and copy its link. In the app, tap <b>Share</b> and choose <b>Copy link</b>. On a computer, select the address at the top of the browser and copy it.</li>
+      <li data-bn="এই পেজের উপরের বক্সে লিংক পেস্ট করে ডাউনলোড চাপুন।">Paste the link into the box at the top of this page and press <b>Download</b>.</li>
+      <li data-bn="কিছুক্ষণের মধ্যে ফাইলের তালিকা আসবে। পছন্দের কোয়ালিটির MP4, শুধু অডিও বা সাবটাইটেল ফাইল বেছে নিন।">A list of files appears after a moment. Pick an MP4 in the quality you want, the audio on its own or a subtitle file.</li>
+      <li data-bn="পছন্দের ফাইলের পাশের বাটন চাপুন। ছবি ও শব্দ জোড়া লাগাতে হলে একটি প্রোগ্রেস বার চলবে, ফাইল তৈরি হলে ডাউনলোড নিজে থেকেই শুরু হবে।">Press the button next to your choice. When the picture and the sound have to be joined first, a progress bar runs and the download starts by itself once the file is ready.</li>
+    </ol>
+    <div class="keep"><svg class="ic"><use href="#inf"/></svg><div><b data-bn="মনে রাখুন">Keep in mind</b><p data-bn="তৈরি ফাইল কয়েক ঘণ্টা থাকে, তাই প্রস্তুত হওয়া মাত্র সেভ করুন। ডাউনলোড নিজের ব্যবহারের জন্য, আবার শেয়ার করার আগে ভিডিওর নির্মাতার অনুমতি নিন।">Finished files are kept for a few hours only, so save yours as soon as it is ready. Downloads are for your own use; ask whoever made the video before you share it again.</p></div></div>
+  </section>
+
+  <section class="card" id="types">
+    <h2 data-bn="ইউটিউব থেকে কী ডাউনলোড করা যায়">What you can download from YouTube</h2>
+    <p style="color:var(--mute);margin-bottom:14px" data-bn="আপনার দেওয়া লিংকের জন্য ইউটিউব যে ফাইলগুলো দেয়, সেগুলোর তালিকা এখানে দেখানো হয়।">The tool lists every file YouTube makes available for the link you paste. This is what to expect for each kind of content.</p>
+    <div class="tw"><table>
+      <thead><tr><th data-bn="কনটেন্ট">Content</th><th data-bn="ফাইল">File</th><th data-bn="কী পাবেন">What you get</th></tr></thead>
+      <tbody>
+      <tr><td data-bn="ভিডিও">Videos</td><td>MP4</td><td data-bn="ছবি ও শব্দ একই ফাইলে, ভিডিওর প্রতিটি কোয়ালিটিতে, সাধারণত ১০৮০p পর্যন্ত">Picture and sound in one file, in each quality the video has, usually up to 1080p</td></tr>
+      <tr><td data-bn="শর্টস">Shorts</td><td>MP4</td><td data-bn="শব্দসহ উল্লম্ব ক্লিপ, youtube.com/shorts/ লিংক থেকে">The vertical clip with its sound, from a youtube.com/shorts/ link</td></tr>
+      <tr><td data-bn="অডিও">Audio</td><td>M4A</td><td data-bn="ইউটিউবে যেভাবে আছে, শুধু শব্দের ট্র্যাক">The sound track on its own, as YouTube stores it</td></tr>
+      <tr><td data-bn="সাবটাইটেল">Subtitles</td><td>SRT, VTT</td><td data-bn="তালিকায় দেখানো প্রতিটি ভাষার জন্য একটি করে ফাইল">One file for each subtitle language shown in the list</td></tr>
+      <tr><td data-bn="থাম্বনেইল">Thumbnails</td><td>JPG</td><td data-bn="ইউটিউবে থাকা প্রতিটি সাইজে ভিডিওর কভার ছবি">The cover image of the video in each size YouTube keeps</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2 data-bn="ক্লিপস্টেশনের সুবিধা">ClipStation features</h2>
+    <div class="ft">
+      <div><h3 data-bn="দ্রুত ডাউনলোডার">Fast and simple</h3><p data-bn="কোনো অ্যাপ বা অ্যাকাউন্ট ছাড়াই কয়েক সেকেন্ডে আপনার ভিডিও সেভ করুন।">Save your favorite videos in a few seconds, with no app to install and no account to make.</p></div>
+      <div><h3 data-bn="অ্যান্ড্রয়েড ও আইফোনে">Android and iPhone</h3><p data-bn="লিংক পেস্ট করুন, ফরম্যাট বাছুন, কয়েকটি ট্যাপেই ফাইল ফোনে চলে আসবে।">Paste the link, pick a format, and the file lands on your phone in a few taps.</p></div>
+      <div><h3 data-bn="এইচডি কোয়ালিটি">HD quality</h3><p data-bn="ভিডিওতে থাকলে ১০৮০p পর্যন্ত কোয়ালিটি পাবেন, অফলাইনে দেখার জন্য ঠিক।">Get up to 1080p when the video has it, ready to watch offline on a trip or a commute.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="faq">
+    <h2 data-bn="সাধারণ প্রশ্ন">Frequently asked questions</h2>
+    <details><summary data-bn="ডাউনলোড করা ফাইল কোথায় থাকে?">Where are downloads saved?</summary><p data-bn="সাধারণত আপনার ডিভাইসের Downloads ফোল্ডারে। ফাইল ম্যানেজার বা ব্রাউজারের ডাউনলোড তালিকা দেখুন।">Usually in the default Downloads folder on your device. Check your file manager or your browser's download list.</p></details>
+    <details><summary data-bn="MP3 কীভাবে নামাব?">How do I get audio only?</summary><p data-bn="লিংক দিয়ে ডাউনলোড চাপার পর ফাইলের তালিকা থেকে অডিও অংশ বেছে নিন।">After you paste the link and press Download, choose the file in the Audio section of the list.</p></details>
+    <details><summary data-bn="কতক্ষণ লাগে?">How long does it take?</summary><p data-bn="ফাইলের সাইজ ও কোয়ালিটির উপর নির্ভর করে। বড় এইচডি ফাইলে কয়েক মিনিট লাগতে পারে।">It depends on the file size and quality. Large HD files can take a few minutes.</p></details>
+    <details><summary data-bn="এটা কি নিরাপদ?">Is it safe?</summary><p data-bn="আপনার লিংক শুধু ডাউনলোডের সময় আপনার সংযুক্ত সার্ভারে পাঠানো হয়। অ্যাকাউন্ট বা পাসওয়ার্ড লাগে না।">Your link is sent only to the server you connect, and only when you press a download button. No account or password is needed.</p></details>
+  </section>
+</main>
+
+<footer id="notice"><div class="lk"><a href="#top" data-bn="ডাউনলোডার">Downloader</a><a href="#how" data-bn="ব্যবহারবিধি">How to use</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a></div>
+<p data-bn="এই সার্ভিস ইউটিউবের সাথে যুক্ত নয় এবং কোনো ভিডিও নিজের সার্ভারে রাখে না।">This service is not affiliated with YouTube and does not host or store any videos.</p>
+<p style="margin-top:6px">YOU Save © 2026 · Developer: তুষার</p></footer>
+
+<script>
+// Admin-set YouTube Data API key. Restrict it in Google Cloud (YouTube Data API v3 only + your website domain).
+window.APP_CONFIG={apiKey:''};
+(function(){
+var $=function(i){return document.getElementById(i)},R=document.documentElement;
+function ls(g,k,v){try{return g?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}}
+var bn=ls(1,'lang')==='bn';
+document.querySelectorAll('[data-bn]').forEach(function(e){e.dataset.en=e.innerHTML});
+function lang(){document.querySelectorAll('[data-bn]').forEach(function(e){e.innerHTML=bn?e.dataset.bn:e.dataset.en});
+  var p=$('u');p.placeholder=bn?p.dataset.bnPh:'Paste your YouTube video link';R.lang=bn?'bn':'en';$('lgt').textContent=bn?'BN':'EN';if(vid)rows()}
+$('lg').onclick=function(){bn=!bn;ls(0,'lang',bn?'bn':'en');lang()};
+var t=ls(1,'th');if(t)R.setAttribute('data-theme',t);
+$('th').onclick=function(){var d=R.getAttribute('data-theme')?R.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches,n=d?'light':'dark';R.setAttribute('data-theme',n);ls(0,'th',n)};
+$('mn').onclick=function(){$('dr').className='on';$('cl').focus()};
+function cl(){$('dr').className=''}$('cl').onclick=cl;$('dr').onclick=function(e){if(e.target===$('dr'))cl()};
+document.querySelectorAll('#dr a').forEach(function(a){a.onclick=cl});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+$('api').value=ls(1,'api')||'';$('ykey').value=ls(1,'ykey')||'';
+$('sv').onclick=function(){ls(0,'api',$('api').value.trim());ls(0,'ykey',$('ykey').value.trim());$('sv').textContent=bn?'সেভ হয়েছে':'Saved';setTimeout(function(){$('sv').textContent=bn?'সেভ':'Save'},1300)};
+$('ps').onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(function(x){$('u').value=x;$('u').focus()}).catch(function(){$('u').focus()})}else $('u').focus()};
+var vid='',info=null,sample=false;
+var apiv=function(){return ($('api').value||'').trim()};
+function parse(s){var m=s.trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|music\.youtube\.com\/watch\?(?:.*&)?v=)([\w-]{11})/);return m?m[1]:''}
+function nf(n){n=+n||0;if(n>=1e6)return (n/1e6).toFixed(1).replace('.0','')+'M';if(n>=1e3)return (n/1e3).toFixed(1).replace('.0','')+'K';return ''+n}
+function du(s){s=+s||0;var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x}
+function chip(i,t){return '<span><svg class="ic"><use href="#'+i+'"/></svg>'+t+'</span>'}
+function img(el,u,fb){var old=el.querySelector('img');if(old)old.remove();if(!u)return;var m=new Image();m.alt='';m.onload=function(){el.appendChild(m)};m.src=u}
+function rows(){if(!info)return;var i=info;
+  $('smp').innerHTML=sample?'<span class="tag">'+(bn?'নমুনা প্রিভিউ, সার্ভার সংযুক্ত নেই':'Sample preview, no server connected')+'</span>':'';
+  $('chn').textContent=i.channel||'';$('vt').textContent=i.title||'';$('vd').textContent=i.description||'';$('vd').className='vd';$('mo').style.display=(i.description||'').length>90?'':'none';
+  $('cps').innerHTML=chip('clk',du(i.duration))+chip('eye',nf(i.views))+chip('ht',nf(i.likes))+chip('cht',nf(i.comments));
+  img($('tm'),i.thumbnail);img($('av'),i.avatar);
+  var f=$('fm');f.innerHTML='';(i.formats||[]).forEach(function(x,k){var o=document.createElement('option');o.value=k;o.textContent=x.label;f.appendChild(o)});upd()}
+function upd(){var x=(info.formats||[])[$('fm').value]||{};$('bd').style.display=x.processing?'':'none';$('fi').textContent=(x.ext||'')+(x.size?' · '+x.size:'')}
+$('fm').onchange=upd;
+$('mo').onclick=function(){var o=$('vd').classList.toggle('o');$('mo').textContent=o?(bn?'কম দেখুন':'See less'):(bn?'আরও দেখুন':'See more')};
+function show(){$('res').className='card on';$('mg').className='msg';$('pg').className='pg';rows();$('res').scrollIntoView({block:'start'})}
+$('go').onclick=find;$('u').addEventListener('keydown',function(e){if(e.key==='Enter')find()});
+$('ag').onclick=function(){$('u').value='';$('res').className='card';vid='';info=null;window.scrollTo({top:0});$('u').focus()};
+function ykey(){return ($('ykey').value||'').trim()||((window.APP_CONFIG&&window.APP_CONFIG.apiKey)||'')}
+function iso(d){var m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||'')||[];return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)}
+async function yt(path){var r=await fetch('https://www.googleapis.com/youtube/v3/'+path+'&key='+encodeURIComponent(ykey()));var j=await r.json().catch(function(){return {}});if(j.error)throw new Error((j.error.message||'API error').replace(/<[^>]+>/g,'').slice(0,160));return j}
+var FM=[{label:'1080p · MP4',ext:'MP4 · FHD',processing:true,id:'mp4_1080'},{label:'720p · MP4',ext:'MP4 · HD',id:'mp4_720'},{label:'480p · MP4',ext:'MP4 · SD',id:'mp4_480'},{label:'360p · MP4',ext:'MP4',id:'mp4_360'},{label:'M4A · Audio',ext:'M4A',id:'m4a_best'}];
+async function find(){var id=parse($('u').value);
+  if(!id){$('er').textContent=bn?'এটি সঠিক ইউটিউব লিংক নয়। পুরো লিংক কপি করে আবার পেস্ট করুন।':'That is not a valid YouTube link. Copy the full link and paste it again.';$('res').className='card';vid='';return}
+  $('er').textContent='';vid=id;
+  if(!ykey()){sample=true;info={title:'Your video title appears here',channel:'Channel name',description:'This is a sample of the details page. Add a YouTube Data API key and the real title, channel, description and counts are shown here.',duration:131,views:1500000,likes:7800,comments:48,formats:FM};show();return}
+  sample=false;$('go').disabled=true;$('er').textContent=bn?'তথ্য আনা হচ্ছে…':'Fetching video details…';
+  try{var j=await yt('videos?part=snippet,contentDetails,statistics&id='+id);var v=j.items&&j.items[0];if(!v)throw new Error(bn?'ভিডিও পাওয়া যায়নি বা প্রাইভেট।':'Video not found or private.');
+    var sn=v.snippet,st=v.statistics||{},th=sn.thumbnails||{},best=(th.maxres||th.standard||th.high||th.medium||{}).url||'',av='';
+    try{var c=await yt('channels?part=snippet&id='+sn.channelId);var ct=c.items&&c.items[0]&&c.items[0].snippet.thumbnails;av=ct?(ct.default||ct.medium||{}).url:''}catch(e){}
+    info={title:sn.title,channel:sn.channelTitle,description:sn.description,duration:iso(v.contentDetails&&v.contentDetails.duration),views:st.viewCount,likes:st.likeCount,comments:st.commentCount,thumbnail:best,avatar:av,formats:FM};
+    $('er').textContent='';show()
+  }catch(e){$('er').textContent=(bn?'তথ্য আনা যায়নি: ':'Could not load details: ')+e.message}
+  $('go').disabled=false}
+$('dl2').onclick=async function(){var b=$('dl2'),mg=$('mg'),pg=$('pg'),pb=$('pb');mg.className='msg on';
+  if(sample||!apiv()){mg.textContent=bn?'ডাউনলোড চালাতে মেনু থেকে আপনার ব্যাকএন্ড API ঠিকানা দিন। ওয়েবপেজ একা ইউটিউব ফাইল নামাতে পারে না, এর জন্য সার্ভার লাগে।':'To start downloads, add your backend API address in the Menu. A web page alone cannot fetch YouTube files; it needs a server.';return}
+  var x=info.formats[$('fm').value];b.disabled=true;mg.textContent=bn?'ফাইল প্রস্তুত হচ্ছে…':'Getting your file ready…';pg.className='pg on';pb.style.width='15%';
+  var w=15,iv=setInterval(function(){w=Math.min(w+6,88);pb.style.width=w+'%'},700);
+  try{var r=await fetch(apiv(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'get',id:vid,url:'https://www.youtube.com/watch?v='+vid,format:x.id})});
+    if(!r.ok)throw 0;var ct=r.headers.get('content-type')||'';
+    if(ct.indexOf('json')>-1){var j=await r.json();if(!j.url)throw 0;pb.style.width='100%';location.href=j.url}
+    else{var bl=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=vid+'.'+(x.ext||'mp4').split(' ')[0].toLowerCase();a.click();pb.style.width='100%'}
+    mg.textContent=bn?'ডাউনলোড শুরু হয়েছে।':'Your download has started.'
+  }catch(e){pg.className='pg';mg.textContent=bn?'সার্ভার থেকে ফাইল পাওয়া যায়নি। আবার চেষ্টা করুন।':'The server did not return the file. Please try again.'}
+  clearInterval(iv);b.disabled=false};
+lang();
+})();
+</script>
+</body>
+</html>
